@@ -1754,18 +1754,18 @@
         </div>
     </footer>
 
-    <!-- 우측 하단 3단 원형 버튼 (AI 상담 · 카카오톡 · 빠른 견적·상담) -->
+    <!-- 우측 하단 3단 원형 버튼 (교육원: AI 1순위 에메랄드·민트 강조) -->
     <div class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5">
         <!-- 1) AI 상담 원형 버튼 (힌트 배지 제거 후 원형 버튼만 유지) -->
         <button type="button" onclick="toggleEduAgent()"
-                class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-500 hover:to-indigo-500 text-white border-2 border-white shadow-2xl shadow-blue-600/35 ring-2 ring-indigo-300/60 flex flex-col items-center justify-center leading-none transition hover:scale-105"
+                class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-emerald-300 via-teal-400 to-cyan-400 hover:from-emerald-200 hover:to-cyan-300 text-slate-950 border-2 border-white shadow-2xl shadow-emerald-500/35 ring-2 ring-emerald-300/60 flex flex-col items-center justify-center leading-none transition hover:scale-105"
                 aria-label="AI 상담 열기"
                 title="AI 상담">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-sky-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                 <circle cx="12" cy="10" r="1.5" fill="currentColor" stroke="none" />
             </svg>
-            <span class="text-[11px] sm:text-xs font-black mt-0.5 tracking-tight text-white">AI</span>
+            <span class="text-[11px] sm:text-xs font-black mt-0.5 tracking-tight">AI</span>
         </button>
 
         <!-- 2) 카카오톡 채널 원형 버튼 -->
@@ -1781,7 +1781,7 @@
 
         <!-- 3) 빠른 견적·상담 원형 버튼 -->
         <button type="button" onclick="openLeadModal('빠른 도입 견적 및 수강 상담')"
-                class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 font-black shadow-xl shadow-cyan-500/25 flex flex-col items-center justify-center leading-none transition hover:scale-105"
+                class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-cyan-400 to-sky-600 hover:from-cyan-300 hover:to-sky-500 text-slate-950 font-black shadow-xl shadow-sky-500/25 flex flex-col items-center justify-center leading-none transition hover:scale-105"
                 aria-label="빠른 견적 및 상담"
                 title="빠른 견적 · 상담">
             <i data-lucide="headset" class="w-4 h-4"></i>
@@ -2725,7 +2725,7 @@
             }
         </script>
 
-        <!-- AI 상담 패널 (우측 하단 버튼 위에서 모바일·PC 모두 깔끔하게 열림) -->
+        <!-- 교육원 AI 상담 패널 -->
         <div id="tgai-edu-agent-panel" class="hidden fixed bottom-44 right-5 sm:bottom-48 sm:right-6 z-50 w-[calc(100vw-2.5rem)] max-w-sm sm:w-96 rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden text-slate-900">
             <div class="px-4 py-3 bg-brand-navy text-white flex items-center justify-between text-xs font-extrabold">
                 <span>TGAI · 대한민국4차산업협회 AI 안내</span>
@@ -2738,32 +2738,32 @@
                     사회복지사 2급·요양보호사 과정, 방과후 강사 위촉, 표준 교재 안내를 도와드립니다.
                 </div>
                 <div class="flex flex-wrap gap-1.5 pt-1">
-                    <button type="button" onclick="sendQuickEduQuestion('사회복지사 2급 취득 조건과 과목 수가 궁금해요.')"
-                            class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-semibold text-[11px] transition">
-                        사회복지사 2급 안내
+                    <button type="button" onclick="sendQuickEduQuestion('사회복지사 2급·요양보호사 과정 안내와 학습 설계 방법을 알려주세요.')"
+                            class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-semibold text-[11px] transition">
+                        사회복지사·요양보호사 안내
                     </button>
-                    <button type="button" onclick="sendQuickEduQuestion('방과후 전문 강사 위촉 절차와 혜택을 알려주세요.')"
-                            class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-semibold text-[11px] transition">
+                    <button type="button" onclick="sendQuickEduQuestion('방과후 전문 강사 위촉 절차와 혜택, 출강 연계 방법을 알려주세요.')"
+                            class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-semibold text-[11px] transition">
                         방과후 강사 위촉
                     </button>
-                    <button type="button" onclick="sendQuickEduQuestion('방과후 표준 교재와 교구 구매 방법을 알려주세요.')"
-                            class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-semibold text-[11px] transition">
+                    <button type="button" onclick="sendQuickEduQuestion('방과후 표준 교재·교구 구매와 통합몰 이용 방법을 알려주세요.')"
+                            class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-semibold text-[11px] transition">
                         표준 교재·통합몰
                     </button>
                 </div>
             </div>
 
-            <div class="px-3 py-2 bg-sky-50/70 border-t border-slate-200/70 flex justify-between items-center text-[11px]">
-                <span class="text-slate-600">상세 상담이 필요하신가요?</span>
-                <button type="button" onclick="toggleEduAgent(); openConsultModal('방과후 전문 강사 양성과정');" class="font-bold text-sky-700 underline">
+            <div class="px-3 py-2 bg-emerald-50/80 border-t border-slate-200/70 flex justify-between items-center text-[11px]">
+                <span class="text-slate-600">맞춤 수강·위촉 상담이 필요하신가요?</span>
+                <button type="button" onclick="toggleEduAgent(); openConsultModal('방과후 전문 강사 양성과정');" class="font-bold text-emerald-800 underline">
                     1:1 상담창 열기
                 </button>
             </div>
 
             <form onsubmit="askEduAgent(event)" class="p-2.5 bg-white border-t border-slate-200 flex gap-2">
-                <input id="tgai-edu-agent-input" type="text" required placeholder="궁금한 내용을 입력해 주세요..."
-                       class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-sky-600">
-                <button id="tgai-edu-agent-submit" type="submit" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs disabled:opacity-50">전송</button>
+                <input id="tgai-edu-agent-input" type="text" required placeholder="궁금한 과정이나 위촉 문의를 입력해 주세요..."
+                       class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-emerald-600">
+                <button id="tgai-edu-agent-submit" type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs disabled:opacity-50">전송</button>
             </form>
         </div>
 
@@ -2778,7 +2778,7 @@
 
             function sendQuickEduQuestion(questionText) {
                 const input = document.getElementById('tgai-edu-agent-input');
-                if (!input) return;
+                if (!input || input.disabled) return;
                 input.value = questionText;
                 askEduAgent(new Event('submit'));
             }
@@ -2789,7 +2789,7 @@
                 const submitBtn = document.getElementById('tgai-edu-agent-submit');
                 const log = document.getElementById('tgai-edu-agent-log');
                 const msg = input.value.trim();
-                if (!msg) return;
+                if (!msg || input.disabled) return;
 
                 const userBubble = document.createElement('div');
                 userBubble.className = 'text-right';
