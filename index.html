@@ -377,6 +377,10 @@
                 <button onclick="switchPage('courses')" id="nav-courses" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">
                     R&D센터 과정
                 </button>
+                <a href="/courses.html" class="nav-tab inline-flex items-center gap-1 px-4 py-2 rounded-xl text-sm font-bold text-sky-700 bg-sky-50/70 hover:bg-sky-50 transition">
+                    교육 과정 안내
+                    <i data-lucide="external-link" class="w-3 h-3 text-sky-600"></i>
+                </a>
                 <button onclick="switchPage('faculty')" id="nav-faculty" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">
                     교수진·인프라
                 </button>
@@ -431,6 +435,7 @@
             <button onclick="switchPage('home'); toggleMobileMenu();" class="mobile-nav block w-full text-left px-4 py-3 rounded-xl font-bold text-sky-700 bg-sky-50">Home (메인)</button>
             <button onclick="switchPage('association'); toggleMobileMenu();" class="mobile-nav block w-full text-left px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">협회 소개 (전문가·명사 초빙)</button>
             <button onclick="switchPage('courses'); toggleMobileMenu();" class="mobile-nav block w-full text-left px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">R&D센터 과정</button>
+            <a href="/courses.html" class="mobile-nav block w-full text-left px-4 py-3 rounded-xl font-bold text-sky-700 bg-sky-50">교육 과정 안내 (전체 과정·FAQ)</a>
             <button onclick="switchPage('faculty'); toggleMobileMenu();" class="mobile-nav block w-full text-left px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">교수진·인프라 (판교·광주 R&D센터)</button>
             <button onclick="switchPage('contact'); toggleMobileMenu();" class="mobile-nav block w-full text-left px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">상담·초빙 문의</button>
         </div>
@@ -449,11 +454,12 @@
                 .tgai-hero-cta{max-width:1080px;margin:0 auto;padding:36px 20px 32px;text-align:center}
                 .tgai-hero-cta h1{font-size:clamp(28px,5vw,44px);font-weight:800;color:#14532d;line-height:1.2;margin:0 0 12px}
                 .tgai-hero-cta>p{font-size:17px;color:#475569;line-height:1.6;margin:0}
-                .tgai-hero-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+                .tgai-hero-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
                 .tgai-hero-btn{background:#14532d;color:#fff;border-radius:16px;padding:22px 18px;text-decoration:none;display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:116px;box-sizing:border-box}
                 .tgai-hero-btn:hover{background:#166534;color:#fff}
                 .tgai-hero-btn strong{font-size:20px;line-height:1.3}
                 .tgai-hero-btn span{font-size:14px;line-height:1.5;opacity:.92}
+                @media (max-width:980px){.tgai-hero-buttons{grid-template-columns:repeat(2,1fr)}}
                 @media (max-width:720px){.tgai-hero-buttons{grid-template-columns:1fr}.tgai-hero-cta{padding:28px 16px 24px}}
             </style>
             <section class="tgai-hero-cta">
@@ -463,6 +469,7 @@
                     <a class="tgai-hero-btn" href="#qualification" onclick="switchPage('courses');document.getElementById('qualification').scrollIntoView();return false;"><strong>자격 과정 상담하기</strong><span>나에게 맞는 자격 과정, 먼저 상담으로 확인하세요.</span></a>
                     <a class="tgai-hero-btn" href="#instructor" onclick="switchPage('association');document.getElementById('instructor').scrollIntoView();return false;"><strong>강사로 등록하기</strong><span>전문성을 강의로 연결할 강사님을 모십니다.</span></a>
                     <a class="tgai-hero-btn" href="#institution" onclick="switchPage('contact');document.getElementById('institution').scrollIntoView();return false;"><strong>기관 출강 문의하기</strong><span>기관 맞춤 강의, 일정과 주제를 상담해 드립니다.</span></a>
+                    <a class="tgai-hero-btn" href="/courses.html"><strong>교육 과정 전체 안내</strong><span>사회복지사·요양보호사·AI 과정을 한 페이지에 정리했습니다.</span></a>
                 </div>
             </section>
             <!-- Split-Screen Hero Section -->
@@ -565,7 +572,7 @@
                                 강사용 지도서 + 학생용 워크북·교구 묶음 세트를 <strong>협력기관·강사 특별가</strong>로 통합몰에서 바로 주문하거나, 샘플 열람을 신청하세요.
                             </p>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                                <a href="https://tgaitech.cafe24.com/" target="_blank" rel="noopener noreferrer"
+                                <a href="https://tgaitech.cafe24.com/product/detail.html?product_no=53" target="_blank" rel="noopener noreferrer"
                                    class="py-3 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
                                     <i data-lucide="shopping-bag" class="w-4 h-4"></i>
                                     <span>통합몰 패키지 바로주문</span>
@@ -587,11 +594,14 @@
                 <div id="tgai-matching-feed-card" class="rounded-3xl bg-white border border-slate-200 p-6 shadow-soft">
                     <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
                         <div class="flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <h3 class="text-sm font-extrabold text-slate-900">실시간 강사 위촉 지원 및 OO교육청·방과후학교·교육원 매칭 라이브 피드</h3>
+                            <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                            <h3 class="text-sm font-extrabold text-slate-900">[예시] 강사 위촉·기관 매칭 사례 피드</h3>
                         </div>
-                        <span class="text-[11px] font-bold text-sky-600 bg-sky-50 px-2.5 py-0.5 rounded-full">LIVE FEED</span>
+                        <span class="text-[11px] font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full">예시 화면</span>
                     </div>
+                    <p class="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-800">
+                        ※ 아래 목록은 서비스를 이해하시도록 보여드리는 <strong>예시</strong>이며 실제 매칭·위촉 건이 아닙니다. 새로 접수된 신청은 이 목록 위에 표시됩니다.
+                    </p>
                     <div class="h-32 overflow-hidden relative">
                         <div id="live-rolling-feed" data-live-rolling-feed class="animate-ticker space-y-3 text-xs text-slate-700">
     <!-- 1 -->
@@ -2066,11 +2076,8 @@
 
         function isEduExclusiveAdmin() {
             try {
-                const params = new URLSearchParams(window.location.search);
-                if (params.get('admin') === '1') {
-                    sessionStorage.setItem(EDU_EXCLUSIVE_ADMIN_SESSION_KEY, '1');
-                    return true;
-                }
+                // 공개 URL 파라미터(?admin=1)로 관리자 화면을 여는 경로는 제거했습니다(누구나 열리는 노출 방지).
+                // 관리자 인증 화면이 마련되기 전까지 관리자 입력은 이 브라우저 세션에 한해 동작합니다.
                 return sessionStorage.getItem(EDU_EXCLUSIVE_ADMIN_SESSION_KEY) === '1';
             } catch (error) {
                 console.warn('전담 구역 관리자 세션을 확인할 수 없습니다.', error);

@@ -1,0 +1,10 @@
+# edu.tgaitech.com robots.txt (2026-12-17)
+# 기존 상태: 파일이 없어 404 (GitHub Pages 기본 404 페이지가 나왔음).
+# 배포 위치: GitHub Pages 저장소 루트(= https://edu.tgaitech.com/robots.txt)
+# 주의: robots.txt 는 검색엔진에 대한 안내일 뿐 접근 차단이 아닙니다.
+#       ?admin=1 관리자 입력창 노출은 robots.txt 로 막을 수 없으니 코드에서 제거해야 합니다.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://edu.tgaitech.com/sitemap.xml
