@@ -2062,7 +2062,6 @@
             }
         }
 
-        const EDU_EXCLUSIVE_ITEMS_URL = './edu-exclusive-items.json';
         const EDU_EXCLUSIVE_CACHE_KEY = 'tgai_edu_exclusive_items_v1';
         const EDU_EXCLUSIVE_ADMIN_SESSION_KEY = 'tgai_edu_exclusive_admin_v1';
         const EDU_EXCLUSIVE_BADGE_CLASSES = {
@@ -2156,21 +2155,6 @@
             }
         }
 
-        async function fetchSharedEduExclusiveItems() {
-            try {
-                const response = await fetch(`${EDU_EXCLUSIVE_ITEMS_URL}?_t=${Date.now()}`, { cache: 'no-store' });
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                const data = await response.json();
-                if (Array.isArray(data)) return data;
-                if (data && Array.isArray(data.exclusiveItems)) return data.exclusiveItems;
-                if (data && Array.isArray(data.items)) return data.items;
-                throw new Error('지원하지 않는 JSON 형식입니다.');
-            } catch (error) {
-                console.warn('공용 전담 구역 JSON을 불러오지 못했습니다. 브라우저 저장 목록을 사용합니다.', error);
-                return [];
-            }
-        }
-
         function createEduExclusiveRow(item, isDuplicate) {
             const row = document.createElement('div');
             row.className = 'flex items-center justify-between gap-3 border-b border-slate-100 pb-2';
@@ -2224,8 +2208,9 @@
 
         async function initEduExclusiveFeed() {
             syncEduExclusiveAdminVisibility();
-            const sharedItems = await fetchSharedEduExclusiveItems();
-            tgaiEduExclusivePublishedItems = mergeEduExclusiveItems(sharedItems, loadLocalEduExclusiveItems());
+            // 공용 JSON(edu-exclusive-items.json)은 더 이상 배포하지 않으므로 네트워크 요청 없이
+            // 이 브라우저에 저장된 목록만 사용합니다(매 로드마다 404가 나던 요청 제거).
+            tgaiEduExclusivePublishedItems = mergeEduExclusiveItems(loadLocalEduExclusiveItems());
             renderEduExclusiveFeed();
         }
 
@@ -2270,7 +2255,7 @@
             if (!isEduExclusiveAdmin()) return;
             try {
                 await navigator.clipboard.writeText(JSON.stringify(tgaiEduExclusivePublishedItems, null, 2));
-                window.alert('공용 JSON을 복사했습니다. edu-exclusive-items.json에 반영해 배포해 주세요.');
+                window.alert('공지 목록 JSON을 클립보드에 복사했습니다.');
             } catch (error) {
                 console.error('전담 구역 JSON을 클립보드에 복사할 수 없습니다.', error);
                 window.alert('클립보드 복사에 실패했습니다. 브라우저 권한을 확인해 주세요.');
