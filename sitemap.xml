@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   edu.tgaitech.com sitemap (작성 2026-12-17 KST)
-  - 현재 실제로 열리는 페이지는 두 개입니다(둘 다 2026-12-17 확인, HTTP 200):
+  - 현재 실제로 열리는 페이지는 세 개입니다(2026-12-18 확인, HTTP 200):
       /             첫 화면(자격·강사·기관 상담, 라이브 피드)
       /courses.html 과정 안내
+      /social-worker-gwangju.html 광주 사회복지사 2급 실습 매칭 안내
     /instructors.html, /apply.html, /contact.html, /faq.html 은 404 라서 넣지 않았습니다.
   - #qualification, #instructor, #institution 같은 앵커는 별도 URL이 아니므로 넣지 않습니다.
   - 새 페이지를 만들면 <url> 블록을 복사해 loc/lastmod 를 바꿔 추가하세요.
@@ -15,6 +16,10 @@
   </url>
   <url>
     <loc>https://edu.tgaitech.com/courses.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://edu.tgaitech.com/social-worker-gwangju.html</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>
