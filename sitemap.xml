@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   edu.tgaitech.com sitemap (작성 2026-12-17, 2026-12-18 갱신 KST)
-  - 현재 실제로 열리는 페이지는 여섯 개입니다(2026-12-18 확인, HTTP 200):
+  - 현재 실제로 열리는 페이지는 일곱 개입니다(2026-12-18 확인, HTTP 200):
       /             첫 화면(자격·강사·기관 상담, 라이브 피드)
       /courses.html 과정 안내
+      /resources.html 공지사항 · 강사 자료실(교사·강사 연간 계획서)
       /social-worker-gwangju.html 광주 사회복지사 2급 실습 매칭 안내
       /robot-kits-guide.html 로봇 교구 선택 가이드(드림Ⅱ·터틀봇3)
       /ollo-ai-curriculum.html 올로 AI 1~8단계 커리큘럼·선행 조건
@@ -19,6 +20,10 @@
   </url>
   <url>
     <loc>https://edu.tgaitech.com/courses.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://edu.tgaitech.com/resources.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
