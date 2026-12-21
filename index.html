@@ -472,30 +472,18 @@
     <main class="flex-grow">
 
         <!-- =====================================================
-             PAGE 1: HOME (SPLIT-SCREEN HERO + 4-PORTAL GRID)
+             PAGE 1: HOME (SPLIT-SCREEN HERO)
              ===================================================== -->
         <section id="page-home" class="page-section active">
             <style>
                 .tgai-hero-cta{max-width:1080px;margin:0 auto;padding:36px 20px 32px;text-align:center}
                 .tgai-hero-cta h1{font-size:clamp(28px,5vw,44px);font-weight:800;color:#14532d;line-height:1.2;margin:0 0 12px}
                 .tgai-hero-cta>p{font-size:17px;color:#475569;line-height:1.6;margin:0}
-                .tgai-hero-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
-                .tgai-hero-btn{background:#14532d;color:#fff;border-radius:16px;padding:22px 18px;text-decoration:none;display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:116px;box-sizing:border-box}
-                .tgai-hero-btn:hover{background:#166534;color:#fff}
-                .tgai-hero-btn strong{font-size:20px;line-height:1.3}
-                .tgai-hero-btn span{font-size:14px;line-height:1.5;opacity:.92}
-                @media (max-width:980px){.tgai-hero-buttons{grid-template-columns:repeat(2,1fr)}}
-                @media (max-width:720px){.tgai-hero-buttons{grid-template-columns:1fr}.tgai-hero-cta{padding:28px 16px 24px}}
+                @media (max-width:720px){.tgai-hero-cta{padding:28px 16px 24px}}
             </style>
             <section class="tgai-hero-cta">
                 <h1>배우고, 가르치고, 연결되는 곳</h1>
                 <p>자격 과정부터 강사 매칭, 기관 출강까지 한곳에서 시작하세요.</p>
-                <div class="tgai-hero-buttons">
-                    <a class="tgai-hero-btn" href="#qualification" onclick="switchPage('courses');document.getElementById('qualification').scrollIntoView();return false;"><strong>자격 과정 상담하기</strong><span>나에게 맞는 자격 과정, 먼저 상담으로 확인하세요.</span></a>
-                    <a class="tgai-hero-btn" href="#instructor" onclick="switchPage('association');document.getElementById('instructor').scrollIntoView();return false;"><strong>강사로 등록하기</strong><span>전문성을 강의로 연결할 강사님을 모십니다.</span></a>
-                    <a class="tgai-hero-btn" href="#institution" onclick="switchPage('contact');document.getElementById('institution').scrollIntoView();return false;"><strong>기관 출강 문의하기</strong><span>기관 맞춤 강의, 일정과 주제를 상담해 드립니다.</span></a>
-                    <a class="tgai-hero-btn" href="/courses.html"><strong>교육 과정 전체 안내</strong><span>사회복지사·요양보호사·AI 과정을 한 페이지에 정리했습니다.</span></a>
-                </div>
             </section>
             <!-- Split-Screen Hero Section -->
             <div class="grid grid-cols-1 lg:grid-cols-2 min-h-[520px] border-b border-slate-200">
