@@ -16,7 +16,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://edu.tgaitech.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://edu.tgaitech.com/courses.html</loc>
@@ -24,7 +24,7 @@
   </url>
   <url>
     <loc>https://edu.tgaitech.com/resources.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://edu.tgaitech.com/social-worker-gwangju.html</loc>
@@ -56,6 +56,10 @@
   </url>
   <url>
     <loc>https://edu.tgaitech.com/teacher-training.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://edu.tgaitech.com/olo-ai-guide.html</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>
