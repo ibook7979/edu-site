@@ -1711,7 +1711,7 @@
     <!-- =========================================================
          FOOTER
          ========================================================= -->
-    <footer class="bg-brand-navy text-slate-400 border-t border-slate-800">
+    <footer class="bg-brand-navy text-slate-400 border-t border-slate-800 tgai-footer-safe">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800">
                 <div class="md:col-span-4 space-y-3">
@@ -1742,7 +1742,7 @@
                     <div class="text-white font-bold mb-2">기관 연락처 및 R&D 거점 안내</div>
                     <p>기관명: 티지에이아이(TGAI) · 대한민국4차산업협회 · R&amp;D센터</p>
                     <p>대표 · 협회장: <strong class="text-slate-200">김상모</strong> &nbsp;|&nbsp; 행정실 총괄: <strong class="text-slate-200">김연</strong></p>
-                    <p>산학협력·대표실: <a href="tel:0507-1432-7120" class="text-sky-300 font-bold">0507-1432-7120</a> &nbsp;|&nbsp; 교육원·통합몰: <a href="tel:0507-1357-8291" class="text-sky-300 font-bold">0507-1357-8291</a></p>
+                    <p class="tgai-footer-tel"><span class="tgai-tel-item">산학협력·대표실: <a href="tel:0507-1432-7120" class="text-sky-300 font-bold">0507-1432-7120</a></span><span class="tgai-tel-sep">&nbsp;|&nbsp;</span><span class="tgai-tel-item">교육원·통합몰: <a href="tel:0507-1357-8291" class="text-sky-300 font-bold">0507-1357-8291</a></span></p>
                     <p>공식 대표 이메일: <a href="mailto:ceo@tgaitech.com" class="text-sky-300 font-extrabold underline">ceo@tgaitech.com</a> &nbsp;|&nbsp; <a href="http://pf.kakao.com/_snQNX" target="_blank" rel="noopener noreferrer" class="text-[#FEE500] font-bold hover:underline">카카오톡 채널(R&D센터) 바로가기</a></p>
                     <p>판교R&D센터: <span class="text-slate-300">경기도 성남시 분당구 대왕판교로645번길 12, 7층</span></p>
                     <p>광주R&D센터: <span class="text-slate-300">경기도 광주시 경충대로 1128-13, A동 101호</span></p>
@@ -2735,6 +2735,40 @@
 
             .tgai-biz-expand-list a:hover {
                 text-decoration: underline;
+            }
+
+            /* 푸터 전화번호: 번호 중간 줄바꿈 방지, 좁은 화면에서는 항목별 한 줄씩 */
+            .tgai-footer-tel {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: baseline;
+            }
+
+            .tgai-footer-tel .tgai-tel-item {
+                white-space: nowrap;
+            }
+
+            @media (max-width: 480px) {
+                .tgai-footer-tel {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    row-gap: 2px;
+                }
+
+                .tgai-footer-tel .tgai-tel-sep {
+                    display: none;
+                }
+            }
+
+            /* 우측 하단 플로팅 버튼(AI·마이크)이 맨 아래 푸터 내용을 가리지 않도록 하단 여백 확보 */
+            .tgai-footer-safe {
+                padding-bottom: 260px;
+            }
+
+            @media (max-width: 639px) {
+                .tgai-footer-safe {
+                    padding-bottom: 240px;
+                }
             }
         </style>
 
