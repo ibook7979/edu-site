@@ -894,7 +894,7 @@
                         </span>
                         <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">활동 중인 학교·기관·지역 전담 신청</h2>
                         <p class="mt-1 text-xs sm:text-sm text-slate-500">
-                            접수 정보는 기존 Make 시스템으로 전송되고, 개인정보는 공개 피드에 노출되지 않습니다.
+                            접수 정보는 TGAI 접수 원장으로 전송되고, 개인정보는 공개 피드에 노출되지 않습니다.
                         </p>
                     </div>
 
@@ -942,7 +942,7 @@
                             </label>
                             <p class="text-[11px] text-slate-500 pl-6 leading-relaxed">
                                 수집 항목: 성함, 연락처, 신청 구분, 활동 구역, 활동 내용. 이용 목적: 신청 접수 및 전담·강사·기관 매칭 상담.
-                                입력 정보는 기존 Make 접수 시스템으로 전송됩니다. 신청서의 성함과 연락처는 공개 피드에 표시하지 않으며, 공개 매칭 기록의 이름은 관리자 확인 후 마스킹 표기만 사용합니다.
+                                입력 정보는 TGAI 접수 원장으로 전송됩니다. 신청서의 성함과 연락처는 공개 피드에 표시하지 않으며, 공개 매칭 기록의 이름은 관리자 확인 후 마스킹 표기만 사용합니다.
                             </p>
                         </div>
                     </form>
@@ -1149,7 +1149,7 @@
                                         활동 중인 학교·기관·지역을 전담 구역으로 보호받고 출강·교재 연계를 확장하세요
                                     </h2>
                                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                                        직접 개척·출강 중인 학교, 방과후학교, 교육원, 복지기관 및 활동 구역을 신청하시면 협회 내부 배정 시 우선 검토와 중복 배치 제한을 지원합니다. 신청은 기존 웹훅으로 접수되며, 최종 기관 계약·선정은 해당 기관 기준에 따릅니다.
+                                        직접 개척·출강 중인 학교, 방과후학교, 교육원, 복지기관 및 활동 구역을 신청하시면 협회 내부 배정 시 우선 검토와 중복 배치 제한을 지원합니다. 신청은 TGAI 접수 원장으로 접수되며, 최종 기관 계약·선정은 해당 기관 기준에 따릅니다.
                                     </p>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-2.5">
@@ -2068,12 +2068,13 @@
             }
         }
 
-        const MAKE_WEBHOOK_URL = 'https://hook.eu1.make.com/tabqrix9nakxzjl5klkj9ofn9ian1ufd';
+        // 2026-12-30: Make.com 웹훅 → n8n 'TGAI 원장 접수' 통합 웹훅(tgai-ledger-intake)
+        const LEDGER_WEBHOOK_URL = 'https://161.33.21.44.sslip.io/webhook/tgai-ledger-intake';
 
-        // 🚀 폼 제출 데이터를 Make 웹훅으로 안전하게 POST 전송하는 함수
+        // 🚀 폼 제출 데이터를 n8n 원장 접수 웹훅으로 안전하게 POST 전송하는 함수
         async function sendToMakeWebhook(payload) {
             try {
-                const response = await fetch(MAKE_WEBHOOK_URL, {
+                const response = await fetch(LEDGER_WEBHOOK_URL, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -2081,9 +2082,15 @@
                     },
                     body: JSON.stringify(payload)
                 });
-                return { success: response.ok };
+                let resultData = null;
+                try { resultData = await response.json(); } catch (e) {}
+                return {
+                    success: response.ok,
+                    status: response.status,
+                    receiptNo: (resultData && resultData['접수번호']) ? String(resultData['접수번호']).replace(/[^A-Za-z0-9_-]/g, '') : ''
+                };
             } catch (err) {
-                console.error('Make 웹훅 통신 오류:', err);
+                console.error('원장 접수 웹훅 통신 오류:', err);
                 return { success: false };
             }
         }
@@ -2317,18 +2324,15 @@
                 ? `${activityDetail} · 전담 신청 접수`
                 : `${targetZone} 전담·출강 신청 접수`;
 
+            const receivedAt = new Date().toISOString();
+            const consentText = formData.get('privacyConsent') === 'on' ? '동의' : '미동의';
+            // n8n 'TGAI 원장 접수' 웹훅 형식: 제목/내용/담당/기한/출처 (기존 신청 값은 내용에 빠짐없이 포함)
             const payload = {
-                type: 'exclusive_zone_application',
-                source: '교육원_강사_전담구역_신청',
-                등록번호: registrationNo,
-                구분: exclusiveType,
-                강사성함: applicantName,
-                공개표기명: maskedPerson,
-                연락처: rawPhone,
-                전담기관및지역: targetZone,
-                활동내용: activityDetail,
-                개인정보수집동의: formData.get('privacyConsent') === 'on',
-                접수일시: new Date().toISOString()
+                제목: `[edu.tgaitech.com · 교육원_강사_전담구역_신청] ${exclusiveType} - ${applicantName} (${targetZone})`,
+                내용: `사이트: edu.tgaitech.com | 폼: 교육원_강사_전담구역_신청 | 등록번호: ${registrationNo} | 이름: ${applicantName} | 공개표기명: ${maskedPerson} | 연락처: ${rawPhone} | 구분: ${exclusiveType} | 전담기관·지역: ${targetZone} | 활동내용: ${activityDetail || '(없음)'} | 개인정보수집동의: ${consentText} | 접수일시: ${receivedAt}`,
+                담당: '송비서',
+                기한: '',
+                출처: 'edu.tgaitech.com/교육원_강사_전담구역_신청'
             };
             const originalButtonText = submitButton ? submitButton.textContent : '';
 
@@ -2345,7 +2349,7 @@
             try {
                 const result = await sendToMakeWebhook(payload);
                 if (!result || !result.success) {
-                    throw new Error('Make 웹훅이 접수 완료 응답을 반환하지 않았습니다.');
+                    throw new Error('원장 접수 웹훅이 접수 완료 응답을 반환하지 않았습니다.');
                 }
 
                 prependLiveRollingFeed(applicantName, `${targetZone} (${exclusiveType})`, targetZone);
@@ -2353,14 +2357,14 @@
 
                 if (feedback) {
                     feedback.className = 'rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800';
-                    feedback.textContent = `접수가 완료되었습니다. 신청 구역: ${targetZone} · 등록번호: ${registrationNo}`;
+                    feedback.textContent = `접수가 완료되었습니다. 신청 구역: ${targetZone} · 접수번호: ${result.receiptNo || registrationNo}`;
                     feedback.classList.remove('hidden');
                 }
             } catch (error) {
                 console.error('전담 구역 신청을 접수하지 못했습니다.', error);
                 if (feedback) {
                     feedback.className = 'rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700';
-                    feedback.textContent = '전송을 확인하지 못했습니다. 중복 접수를 피하려면 행정실에 먼저 확인해 주세요.';
+                    feedback.textContent = '전송을 확인하지 못했습니다. 잠시 후 다시 시도하거나 행정실(0507-1417-4181)로 확인해 주세요.';
                     feedback.classList.remove('hidden');
                 }
             } finally {
@@ -2506,16 +2510,23 @@
             const phone = formData.get('userPhone') || formData.get('instructorPhone') || '';
             const course = formData.get('desiredCourse') || formData.get('instructorField') || '';
             const regNo = 'TGAI-2026-' + Math.floor(1000 + Math.random() * 9000);
+            const formNameMap = {
+                instructor: '실시간_강사_위촉등록',
+                page: '페이지_상담신청',
+                modal: '모달_상담신청'
+            };
+            const formName = formNameMap[source] || source;
+            const email = formData.get('instructorEmail') || formData.get('userEmail') || '';
+            const education = formData.get('educationLevel') || '미입력';
+            const memo = formData.get('instructorBio') || formData.get('notes') || '일반 상담';
+            const receivedAt = new Date().toISOString();
+            // n8n 'TGAI 원장 접수' 웹훅 형식: 제목/내용/담당/기한/출처 (기존 신청 값은 내용에 빠짐없이 포함)
             const payload = {
-                type: source === 'instructor' ? 'instructor_registration' : 'consultation_inquiry',
-                source,
-                등록번호: regNo,
-                신청자명: name,
-                연락처: phone,
-                희망과정_또는_분야: course,
-                최종학력: formData.get('educationLevel') || '미입력',
-                기타메모: formData.get('instructorBio') || formData.get('notes') || '일반 상담',
-                이메일: formData.get('instructorEmail') || formData.get('userEmail') || ''
+                제목: `[edu.tgaitech.com · ${formName}] ${course || '상담 신청'} - ${name}`,
+                내용: `사이트: edu.tgaitech.com | 폼: ${formName} | 등록번호: ${regNo} | 이름: ${name} | 연락처: ${phone} | 이메일: ${email || '(없음)'} | 희망과정·분야: ${course || '(없음)'} | 최종학력: ${education} | 문의내용: ${memo} | 접수일시: ${receivedAt}`,
+                담당: '송비서',
+                기한: '',
+                출처: `edu.tgaitech.com/${formName}`
             };
 
             const targetResultId = source === 'modal'
@@ -2529,7 +2540,7 @@
                 const deliveryResult = await sendToMakeWebhook(payload);
                 if (!deliveryResult || !deliveryResult.success) {
                     if (resultBox) {
-                        resultBox.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+                        resultBox.textContent = '전송에 실패했습니다. 잠시 후 다시 시도하시거나 행정실(0507-1417-4181)로 문의해 주세요.';
                         resultBox.classList.remove('hidden');
                     }
                     return;
@@ -2551,6 +2562,7 @@
                 }
 
                 // 민감한 개인정보(전화번호 등)는 화면에 일절 노출하지 않고, 정중한 완료 메시지와 고유 등록번호만 표출
+                const displayReceiptNo = (deliveryResult.receiptNo || regNo).replace(/[^A-Za-z0-9_-]/g, '');
                 const resultHTML = `
                     <div class="p-6 rounded-2xl bg-sky-50/80 border border-sky-200 text-slate-800 space-y-3 shadow-xs">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sky-200 pb-3">
@@ -2561,7 +2573,7 @@
                                 <span>접수가 완료되었습니다. 담당자 검토 후 신속히 연락드리겠습니다.</span>
                             </div>
                             <span class="inline-flex items-center justify-center px-3 py-1 rounded-xl bg-brand-navy text-sky-300 text-xs font-black tracking-wide shadow-xs">
-                                고유 등록번호: ${regNo}
+                                접수번호: ${displayReceiptNo}
                             </span>
                         </div>
                         <p class="text-xs text-slate-600 leading-relaxed">
