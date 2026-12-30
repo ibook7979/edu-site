@@ -849,7 +849,7 @@
 
     <!-- 무한 루프 자연스러운 연결용 선두 16개 항목 복제 -->
     <!-- 1 -->
-    <div class="tgai-feed-item pt-1">
+    <div class="tgai-feed-item pt-1" data-tgai-feed-loop="2">
         <span class="tgai-feed-main">
             <span class="tgai-feed-badge bg-sky-100 text-sky-800">강사위촉</span>
             <span class="tgai-feed-desc">초등 돌봄교실 · AI 창의융합 강사 배정</span>
@@ -2734,9 +2734,11 @@
 
         const TGAI_ROLLING_FEED_STORAGE_KEY = 'tgai_rolling_feed_saved_v1';
 
-        function createRollingFeedItemNode({ badgeText, maskedName, description, rightLabel }) {
+        function createRollingFeedItemNode({ badgeText, maskedName, description, rightLabel, savedAt }) {
             const item = document.createElement('div');
             item.className = 'tgai-feed-item';
+            item.dataset.tgaiLocal = '1';
+            if (savedAt) item.dataset.tgaiSavedAt = savedAt;
 
             const summary = document.createElement('span');
             summary.className = 'tgai-feed-main';
@@ -2774,6 +2776,16 @@
             }
         }
 
+        function insertLocalRollingFeedNode(feed, node) {
+            // 실시간 공개 피드 행(최상단)이 있으면 그 아래, 없으면 맨 위에 로컬 항목을 넣는다
+            const liveRows = feed.querySelectorAll('[data-tgai-live="1"]:not([data-tgai-live-mirror="1"])');
+            if (liveRows.length) {
+                feed.insertBefore(node, liveRows[liveRows.length - 1].nextSibling);
+            } else {
+                feed.prepend(node);
+            }
+        }
+
         function restoreSavedRollingFeedEntries() {
             const feeds = document.querySelectorAll('[data-live-rolling-feed]');
             if (!feeds.length) return;
@@ -2785,7 +2797,7 @@
                 feeds.forEach(feed => {
                     [...list].reverse().forEach(entry => {
                         if (!entry || !entry.maskedName || !entry.description || !entry.rightLabel) return;
-                        feed.prepend(createRollingFeedItemNode(entry));
+                        insertLocalRollingFeedNode(feed, createRollingFeedItemNode(entry));
                     });
                 });
             } catch (error) {
@@ -2814,12 +2826,150 @@
                 badgeText: '신규등록',
                 maskedName,
                 description: `${field} 위촉 지원 완료`,
-                rightLabel: matchedEntity
+                rightLabel: matchedEntity,
+                savedAt: new Date().toISOString()
             };
 
-            feeds.forEach(feed => feed.prepend(createRollingFeedItemNode(entry)));
+            feeds.forEach(feed => insertLocalRollingFeedNode(feed, createRollingFeedItemNode(entry)));
             saveRollingFeedEntry(entry);
         }
+
+        /* ===== TGAI edu 실시간 공개 피드 (n8n 공개 GET · 개인정보 마스킹 완료, 2026-12-31) ===== */
+        const TGAI_EDU_FEED_URL = 'https://161.33.21.44.sslip.io/webhook/tgai-edu-feed';
+        const TGAI_EDU_FEED_TYPE_BADGE = {
+            '강사 위촉': 'bg-sky-100 text-sky-800',
+            '기관 출강': 'bg-emerald-100 text-emerald-800',
+            '교재·출간': 'bg-amber-100 text-amber-800',
+            '상담·열람': 'bg-rose-100 text-rose-800'
+        };
+        const TGAI_EDU_FEED_STOPWORDS = new Set(['강사', '위촉', '접수', '상담', '신청', '지원', '완료', '기관', '출강', '교재', '출간', '열람', '과정', '문의', '전문', '등록']);
+
+        function tgaiKstDateString(value) {
+            const d = value ? new Date(value) : new Date();
+            if (isNaN(d.getTime())) return '';
+            return new Date(d.getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+        }
+
+        function tgaiFeedTokens(text) {
+            return String(text || '').toLowerCase().split(/[^0-9a-z가-힣]+/)
+                .filter(token => token.length >= 2 && !TGAI_EDU_FEED_STOPWORDS.has(token));
+        }
+
+        async function fetchTgaiEduFeed() {
+            const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timer = controller ? setTimeout(() => controller.abort(), 5000) : null;
+            try {
+                // 단순 GET만 사용(커스텀 헤더 금지 → OPTIONS preflight 없음)
+                const options = controller ? { cache: 'no-store', signal: controller.signal } : { cache: 'no-store' };
+                const res = await fetch(TGAI_EDU_FEED_URL, options);
+                if (!res || !res.ok) return [];
+                const data = await res.json();
+                const list = data && Array.isArray(data.items) ? data.items : [];
+                const cleaned = [];
+                const seen = new Set();
+                list.forEach(raw => {
+                    if (!raw || typeof raw !== 'object') return;
+                    const item = {
+                        type: String(raw.type || '').trim().slice(0, 20),
+                        region: String(raw.region || '').trim().slice(0, 20) || '전국',
+                        summary: String(raw.summary || '').trim().slice(0, 120),
+                        date: String(raw.date || '').trim().slice(0, 10)
+                    };
+                    if (!item.summary) return;
+                    if (!TGAI_EDU_FEED_TYPE_BADGE[item.type]) item.type = '상담·열람';
+                    if (!/^\d{4}-\d{2}-\d{2}$/.test(item.date)) item.date = tgaiKstDateString();
+                    const key = [item.type, item.region, item.summary, item.date].join('|');
+                    if (seen.has(key)) return;
+                    seen.add(key);
+                    item.key = key;
+                    cleaned.push(item);
+                });
+                return cleaned;
+            } catch (error) {
+                return []; // 실패 시 아무것도 바꾸지 않고 기존 분야 안내 유지
+            } finally {
+                if (timer) clearTimeout(timer);
+            }
+        }
+
+        function createEduLiveFeedRow(item) {
+            const row = document.createElement('div');
+            row.className = 'tgai-feed-item tgai-feed-live-row';
+            row.dataset.tgaiLive = '1';
+            row.dataset.tgaiLiveKey = item.key;
+
+            const main = document.createElement('span');
+            main.className = 'tgai-feed-main';
+
+            const badge = document.createElement('span');
+            badge.className = 'tgai-feed-badge ' + (TGAI_EDU_FEED_TYPE_BADGE[item.type] || 'bg-slate-100 text-slate-700');
+            badge.textContent = item.type;
+
+            const desc = document.createElement('span');
+            desc.className = 'tgai-feed-desc';
+            desc.textContent = item.summary;
+
+            main.append(badge, desc);
+
+            const tag = document.createElement('span');
+            tag.className = 'tgai-feed-tag text-emerald-700 bg-emerald-50';
+            tag.textContent = item.region + ' · ' + item.date;
+
+            row.append(main, tag);
+            return row;
+        }
+
+        function renderTgaiEduFeed(items) {
+            const feed = document.getElementById('live-rolling-feed');
+            if (!feed) return;
+
+            // 다시 그릴 때 이전 실시간 행(본문·미러)을 먼저 지워 중복 누적 방지
+            feed.querySelectorAll('[data-tgai-live]').forEach(node => node.remove());
+
+            // 0건·실패면 기존 일반 분야 안내 16종 목록을 그대로 유지
+            if (!Array.isArray(items) || items.length === 0) return;
+
+            // 같은 접수를 폼 제출 직후 로컬에 남긴 항목은 서버 실시간 항목과 중복이므로 숨김
+            const serverTokenSets = items.map(it => ({ date: it.date, tokens: tgaiFeedTokens(it.summary) }));
+            feed.querySelectorAll('[data-tgai-local="1"]').forEach(row => {
+                const desc = row.querySelector('.tgai-feed-desc');
+                const localTokens = tgaiFeedTokens(desc ? desc.textContent : '');
+                if (!localTokens.length) return;
+                const savedDate = row.dataset.tgaiSavedAt ? tgaiKstDateString(row.dataset.tgaiSavedAt) : '';
+                const duplicated = serverTokenSets.some(set =>
+                    (!savedDate || !set.date || savedDate === set.date) &&
+                    set.tokens.some(token => localTokens.includes(token))
+                );
+                if (duplicated) row.remove();
+            });
+
+            const topFrag = document.createDocumentFragment();
+            const mirrorFrag = document.createDocumentFragment();
+            items.forEach(item => {
+                topFrag.appendChild(createEduLiveFeedRow(item));
+                const mirror = createEduLiveFeedRow(item);
+                mirror.classList.add('tgai-feed-live-mirror');
+                mirror.dataset.tgaiLiveMirror = '1';
+                mirror.setAttribute('aria-hidden', 'true');
+                mirrorFrag.appendChild(mirror);
+            });
+
+            // 피드 최상단에 실시간 접수 항목 표시
+            feed.insertBefore(topFrag, feed.firstChild);
+
+            // 무한 롤링(-50%) 이음매가 끊기지 않도록 복제 블록 시작점에 같은 항목을 미러로 넣는다
+            const loopStart = feed.querySelector('[data-tgai-feed-loop="2"]') || feed.querySelector('.tgai-feed-item.pt-1');
+            if (loopStart && loopStart.parentNode === feed) {
+                feed.insertBefore(mirrorFrag, loopStart);
+            }
+        }
+
+        async function initTgaiEduLiveFeed() {
+            const items = await fetchTgaiEduFeed();
+            renderTgaiEduFeed(items);
+        }
+
+        document.addEventListener('DOMContentLoaded', initTgaiEduLiveFeed);
 
         async function handleMakeWebhookSubmit(event, source) {
             event.preventDefault();
