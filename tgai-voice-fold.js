@@ -1,4 +1,4 @@
-// TGAI 음성 마이크 + 맨 위 얇은 선 화살표 접기/펼치기 (접을 때 아래 방향, 펼칠 때 위 방향, AI·마이크 항상 표시, 카톡·견적 2초 자동 접힘, 기존 버튼 색상 유지)
+// TGAI 음성 마이크 + 맨 위 얇은 선 화살표 접기/펼치기 (접을 때 아래 방향, 펼칠 때 위 방향, AI·마이크 1개 버튼으로 통합, 카톡·견적 2초 자동 접힘, 기존 버튼 색상 유지)
 (function () {
   if (window.__tgaiVoiceFold) return;
   window.__tgaiVoiceFold = true;
@@ -7,8 +7,6 @@
   style.textContent = [
     '#tgai-fold-toggle{width:48px;height:28px;border:0;background:transparent;color:#0f172a;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 1px 2px rgba(255,255,255,.9)) drop-shadow(0 1px 3px rgba(0,0,0,.35))}',
     '.tgai-folded{display:none !important}',
-    '#tgai-float-mic{width:48px;height:48px;border-radius:999px;border:2px solid #e2e8f0;background:#fff;color:#0f172a;box-shadow:0 6px 18px rgba(0,0,0,.2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;padding:0}',
-    '#tgai-float-mic.listening{background:#dc2626;border-color:#dc2626;color:#fff;animation:tgaiMicPulse 1s infinite}',
     '#tgai-mic-btn{flex:0 0 auto;width:42px;height:42px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;display:flex;align-items:center;justify-content:center;line-height:1;cursor:pointer}',
     '#tgai-mic-btn.listening{background:#dc2626;border-color:#dc2626;color:#fff;animation:tgaiMicPulse 1s infinite}',
     '@keyframes tgaiMicPulse{50%{transform:scale(1.1)}}'
@@ -45,13 +43,6 @@
   toggle.id = 'tgai-fold-toggle';
   toggle.type = 'button';
 
-  var floatMic = document.createElement('button');
-  floatMic.id = 'tgai-float-mic';
-  floatMic.type = 'button';
-  floatMic.innerHTML = MIC_SVG;
-  floatMic.title = '음성으로 AI 상담하기';
-  floatMic.setAttribute('aria-label', '음성으로 AI 상담하기');
-
   function applyFold() {
     foldButtons.forEach(function (el) { el.classList.toggle('tgai-folded', folded); });
     toggle.innerHTML = folded ? ARROW_UP : ARROW_DOWN;
@@ -74,32 +65,6 @@
     scheduleAutoFold();
   });
 
-  function chatInput() {
-    return document.querySelector('input[id*="agent-input"], input[placeholder*="궁금한"]');
-  }
-  function isVisible(el) {
-    return !!el && el.getBoundingClientRect().width > 0;
-  }
-  function startChatMic() {
-    scanMic();
-    var mic = document.getElementById('tgai-mic-btn');
-    if (mic) mic.click();
-  }
-  floatMic.addEventListener('click', function () {
-    scanMic();
-    if (!isVisible(chatInput()) && aiButton) {
-      aiButton.click();
-      setTimeout(startChatMic, 450);
-    } else {
-      startChatMic();
-    }
-  });
-
-  setInterval(function () {
-    var mic = document.getElementById('tgai-mic-btn');
-    floatMic.classList.toggle('listening', !!(mic && mic.classList.contains('listening')));
-  }, 400);
-
   var tries = 0;
   var timer = setInterval(function () {
     tries += 1;
@@ -107,7 +72,6 @@
     if (!foldButtons.length) foldButtons = findFoldButtons();
     if (aiButton && aiButton.parentElement) {
       if (!document.getElementById('tgai-fold-toggle')) aiButton.parentElement.insertBefore(toggle, aiButton);
-      if (!document.getElementById('tgai-float-mic')) aiButton.insertAdjacentElement('afterend', floatMic);
       applyFold();
       scheduleAutoFold();
       clearInterval(timer);

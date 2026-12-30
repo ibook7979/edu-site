@@ -249,6 +249,68 @@
             animation-play-state: paused;
         }
 
+        /* 한글 단어 중간 줄바꿈(외톨이 글자) 방지 — 360px 모바일 기준 */
+        body, button, input, select, textarea {
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+        .tgai-nowrap {
+            white-space: nowrap !important;
+        }
+
+        /* 주요 위촉·기관 매칭 분야 안내 피드: 데스크톱 1줄, 모바일 2줄 스택 */
+        .tgai-feed-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #f8fafc;
+        }
+        .tgai-feed-main {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+        .tgai-feed-badge {
+            flex-shrink: 0;
+            white-space: nowrap;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+        .tgai-feed-desc {
+            min-width: 0;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+        .tgai-feed-tag {
+            flex-shrink: 0;
+            white-space: nowrap;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+        @media (max-width: 639px) {
+            .tgai-feed-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+                /* 우측 하단 AI·마이크 플로팅 버튼(48px + 여백 20px)이 목록을 가리지 않도록 오른쪽 여백 확보 */
+                padding-right: 2.5rem;
+            }
+            .tgai-feed-tag {
+                align-self: flex-start;
+            }
+        }
+
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -554,6 +616,39 @@
                 </div>
             </div>
 
+            <!-- [2026-12-31 추가] 홈 첫 화면 대표 영상 (Lite YouTube) -->
+            <section id="home-featured-video" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+                <div class="rounded-3xl bg-white border border-slate-200 shadow-soft overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+                        <div class="lg:col-span-7 p-4 sm:p-6 lg:p-7">
+                            <article class="yt-lite-card group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-soft hover:border-sky-400 hover:shadow-card transition-all" data-yt-id="umovLSssdTM" data-yt-title="기관에 맞는 강사, 어떻게 찾을까요? | TGAI 교육·출강 안내">
+                                <div class="yt-lite-player relative aspect-video overflow-hidden bg-brand-navy">
+                                    <button type="button" onclick="playYtLite(this)" aria-label="기관에 맞는 강사, 어떻게 찾을까요? YouTube에서 재생" class="absolute inset-0 w-full h-full block text-left cursor-pointer">
+                                        <img src="https://i.ytimg.com/vi/umovLSssdTM/maxresdefault.jpg" alt="기관에 맞는 강사, 어떻게 찾을까요?" width="1280" height="720" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/umovLSssdTM/hqdefault.jpg';" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                        <span class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/10 to-transparent"></span>
+                                        <span class="absolute inset-0 flex items-center justify-center">
+                                            <span class="w-16 h-16 rounded-full bg-red-600 group-hover:bg-red-500 text-white flex items-center justify-center shadow-xl ring-4 ring-white/30 group-hover:scale-110 transition"><i data-lucide="play" class="w-7 h-7 fill-current"></i></span>
+                                        </span>
+                                        <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-slate-950/80 text-[10px] font-bold text-white">YouTube</span>
+                                    </button>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="px-6 pb-7 sm:px-8 sm:pb-8 lg:col-span-5 lg:py-8 lg:pl-2 lg:pr-8 space-y-3">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-brand-navy text-sky-400 text-xs font-bold"><i data-lucide="video" class="w-3.5 h-3.5"></i>VIDEO</span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">TGAI 교육·출강 안내 영상</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                기관에 맞는 강사를 어떻게 찾고 매칭하는지, TGAI의 기관 출강·강사 위촉·교재 연계 과정을 영상으로 확인해 보세요.
+                            </p>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                화면에 들어오면 무음으로 자동 재생되며, 카드의 <strong class="text-slate-700">🔊 소리 켜기</strong> 버튼으로 소리를 켤 수 있습니다.
+                            </p>
+                            <a href="https://www.youtube.com/watch?v=umovLSssdTM" target="_blank" rel="noopener noreferrer" class="yt-lite-link inline-flex items-center gap-1 text-xs font-bold text-sky-700 hover:text-sky-900">YouTube에서 보기 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <!-- [신규 추가] 실시간 수익·과정 매칭 시뮬레이터 & 교재 가이드북 신청 배너 -->
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
                 <div class="rounded-3xl bg-gradient-to-r from-brand-navy via-brand-deep to-sky-900 p-6 sm:p-8 text-white shadow-xl border border-sky-400/20">
@@ -583,9 +678,9 @@
 
                         <!-- 우측: 교재 미리보기 신청 + TGAI 통합몰 패키지 직통 결제 유도 카드 -->
                         <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-5 sm:p-6 space-y-3.5 shadow-lg">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="px-2.5 py-0.5 rounded bg-rose-600 text-white text-[11px] font-black">강사 · 기관 전용</span>
-                                <span class="text-[11px] font-bold text-sky-700">TGAI 통합몰 (<span class="copy-allow">tgaitech.cafe24.com</span>)</span>
+                            <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                                <span class="px-2.5 py-0.5 rounded bg-rose-600 text-white text-[11px] font-black whitespace-nowrap shrink-0">강사 · 기관 전용</span>
+                                <span class="text-[11px] font-bold text-sky-700 min-w-0">TGAI 통합몰 (<span class="copy-allow">tgaitech.cafe24.com</span>)</span>
                             </div>
                             <h4 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
                                 방과후 표준 교재 · 실습 키트<br>강사 스타터 패키지 &amp; 기관 도매 공급
@@ -612,275 +707,274 @@
 
             <!-- 홈화면: 실시간 매칭 라이브 피드 & 활동 학교·기관·지역 전담 신청 -->
             <section id="home-matching-apply-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-8">
-                <!-- 실시간 매칭 라이브 피드 -->
-                <div id="tgai-matching-feed-card" class="rounded-3xl bg-white border border-slate-200 p-6 shadow-soft">
-                    <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
-                        <div class="flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
-                            <h3 class="text-sm font-extrabold text-slate-900">[예시] 강사 위촉·기관 매칭 사례 피드</h3>
-                        </div>
-                        <span class="text-[11px] font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full">예시 화면</span>
+                <!-- 주요 위촉·기관 매칭 분야 안내 (분야·유형 기준, 가짜 실명·학교명 없음) -->
+                <div id="tgai-matching-feed-card" class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-soft">
+                    <div class="flex items-center gap-2 pb-4 mb-4 border-b border-slate-100">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">주요 위촉·기관 매칭 분야 안내</h3>
                     </div>
-                    <p class="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-800">
-                        ※ 아래 목록은 서비스를 이해하시도록 보여드리는 <strong>예시</strong>이며 실제 매칭·위촉 건이 아닙니다. 새로 접수된 신청은 이 목록 위에 표시됩니다.
+                    <p class="mb-3 text-[11px] sm:text-xs text-slate-500 leading-relaxed">
+                        강사 위촉 · 기관 매칭 · 교재·자료 열람 · 자격 연계 — 상담이 자주 들어오는 주요 분야와 유형입니다.
                     </p>
-                    <div class="h-32 overflow-hidden relative">
-                        <div id="live-rolling-feed" data-live-rolling-feed class="animate-ticker space-y-3 text-xs text-slate-700">
+                    <div class="h-40 sm:h-32 overflow-hidden relative">
+                        <div id="live-rolling-feed" data-live-rolling-feed class="animate-ticker space-y-2.5 sm:space-y-3 text-xs text-slate-700">
     <!-- 1 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">강사위촉</span>
-            <strong class="text-brand-deep">[김O연]</strong> AI·코딩 방과후 지도사 위촉 및 표준 교구 출고
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-sky-100 text-sky-800">강사위촉</span>
+            <span class="tgai-feed-desc">초등 돌봄교실 · AI 창의융합 강사 배정</span>
         </span>
-        <span class="text-[11px] text-sky-600 font-bold bg-sky-50 px-2 py-0.5 rounded">경기 광주 방과후·돌봄 연계</span>
+        <span class="tgai-feed-tag text-sky-600 bg-sky-50">초등·돌봄</span>
     </div>
     <!-- 2 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">기관매칭</span>
-            <strong class="text-brand-deep">[박O수]</strong> 생성형 AI 실무·공간정보 특강 강사 배정
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-emerald-100 text-emerald-800">기관매칭</span>
+            <span class="tgai-feed-desc">기업·기관 · 생성형 AI 실무 특강 강사 배정</span>
         </span>
-        <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded">성남 판교 기업·기관 특강</span>
+        <span class="tgai-feed-tag text-slate-600 bg-slate-100">기업·기관</span>
     </div>
     <!-- 3 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">교재공급</span>
-            <strong class="text-brand-deep">[이O진]</strong> 창의융합 코딩 워크북·교구 학급 세트 출고
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-amber-100 text-amber-800">교재공급</span>
+            <span class="tgai-feed-desc">학교·학원 · 창의융합 코딩 워크북·교구 공급</span>
         </span>
-        <span class="text-[11px] text-sky-600 font-bold bg-sky-50 px-2 py-0.5 rounded">통합몰 기관·강사 공급</span>
+        <span class="tgai-feed-tag text-sky-600 bg-sky-50">교재·교구</span>
     </div>
     <!-- 4 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">자격제휴</span>
-            <strong class="text-brand-deep">[최O훈]</strong> 사회복지사 2급 학점은행 플랜 및 실습지 매칭
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-amber-100 text-amber-800">자격제휴</span>
+            <span class="tgai-feed-desc">사회복지사 2급 · 학점은행 플랜 및 실습지 연계</span>
         </span>
-        <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded">용인 OO사회복지관 연계</span>
+        <span class="tgai-feed-tag text-slate-600 bg-slate-100">자격·실습</span>
     </div>
     <!-- 5 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">강사위촉</span>
-            <strong class="text-brand-deep">[정O미]</strong> 실버 디지털·스마트폰 활용 전문 강사 등록
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-sky-100 text-sky-800">강사위촉</span>
+            <span class="tgai-feed-desc">시니어 복지관 · 디지털·스마트폰 활용 강사 배정</span>
         </span>
-        <span class="text-[11px] text-sky-600 font-bold bg-sky-50 px-2 py-0.5 rounded">경기 하남 OO노인복지센터</span>
+        <span class="tgai-feed-tag text-sky-600 bg-sky-50">시니어·복지</span>
     </div>
     <!-- 6 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">인재모집</span>
-            <strong class="text-brand-deep">[한O석]</strong> 요양보호사 자격 취득 후 재가센터 취업 연계
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-emerald-100 text-emerald-800">인재모집</span>
+            <span class="tgai-feed-desc">요양보호사 자격 취득 후 재가센터 취업 연계</span>
         </span>
-        <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded">수원 OO실버케어 지정원</span>
+        <span class="tgai-feed-tag text-slate-600 bg-slate-100">취업·연계</span>
     </div>
     <!-- 7 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold">자료열람</span>
-            <strong class="text-brand-deep">[송O아]</strong> TGAI 표준 교재 미리보기 &amp; 강사 가이드북 신청
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-rose-100 text-rose-800">자료열람</span>
+            <span class="tgai-feed-desc">기관·학원 · 강사 가이드북 및 샘플 열람</span>
         </span>
-        <span class="text-[11px] text-sky-600 font-bold bg-sky-50 px-2 py-0.5 rounded">인천 송도 OO코딩아카데미</span>
+        <span class="tgai-feed-tag text-sky-600 bg-sky-50">자료·열람</span>
     </div>
     <!-- 8 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">강사위촉</span>
-            <strong class="text-brand-deep">[윤O호]</strong> 초등 돌봄교실 AI 창의융합 전문 강사 배정
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-sky-100 text-sky-800">강사위촉</span>
+            <span class="tgai-feed-desc">초등 방과후 · 늘봄학교 AI 블록코딩 강사 배정</span>
         </span>
-        <span class="text-[11px] text-sky-600 font-bold bg-sky-50 px-2 py-0.5 rounded">화성 동탄 OO초등학교</span>
+        <span class="tgai-feed-tag text-sky-600 bg-sky-50">초등·방과후</span>
     </div>
     <!-- 9 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">기관매칭</span>
-            <strong class="text-brand-deep">[강O우]</strong> 지능형 공간정보(GIS) 상권·입지 분석 출강 배정
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-emerald-100 text-emerald-800">기관매칭</span>
+            <span class="tgai-feed-desc">공공기관 · 지능형 공간정보(GIS) 상권·입지 분석 출강</span>
         </span>
-        <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded">성남 분당 OO창업지원센터</span>
+        <span class="tgai-feed-tag text-slate-600 bg-slate-100">공공·GIS</span>
     </div>
     <!-- 10 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">강사위촉</span>
-            <strong class="text-brand-deep">[조O희]</strong> 초등 늘봄학교 AI 블록코딩 강사 위촉 완료
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-amber-100 text-amber-800">자격제휴</span>
+            <span class="tgai-feed-desc">평생교육원 · 평생교육사·AI 리터러시 과정 원격 연계</span>
         </span>
-        <span class="text-[11px] text-sky-600 font-bold bg-sky-50 px-2 py-0.5 rounded">이천 OO초등학교 연계</span>
+        <span class="tgai-feed-tag text-slate-600 bg-slate-100">자격·원격</span>
     </div>
     <!-- 11 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">자격제휴</span>
-            <strong class="text-brand-deep">[임O준]</strong> 평생교육사·AI 리터러시 과정 원격 연계 등록
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-sky-100 text-sky-800">강사위촉</span>
+            <span class="tgai-feed-desc">중학생 · 프롬프트 엔지니어링 특강 강사 배정</span>
         </span>
-        <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded">안양 OO평생교육원</span>
+        <span class="tgai-feed-tag text-sky-600 bg-sky-50">중등·특강</span>
     </div>
     <!-- 12 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">강사위촉</span>
-            <strong class="text-brand-deep">[신O영]</strong> 중학생 프롬프트 엔지니어링 특강 강사 배정
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-emerald-100 text-emerald-800">기관매칭</span>
+            <span class="tgai-feed-desc">기업 · 행정·사무 자동화(AI 업무툴) 출강</span>
         </span>
-        <span class="text-[11px] text-sky-600 font-bold bg-sky-50 px-2 py-0.5 rounded">고양 일산 OO중학교</span>
+        <span class="tgai-feed-tag text-slate-600 bg-slate-100">기업·AI</span>
     </div>
     <!-- 13 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">기관매칭</span>
-            <strong class="text-brand-deep">[권O민]</strong> 행정·사무 자동화(AI 업무툴) 기업 출강 확정
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-rose-100 text-rose-800">자료열람</span>
+            <span class="tgai-feed-desc">방과후 AI·로봇 교구 사양서 및 단가표 열람</span>
         </span>
-        <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded">서울 구로 OO비즈니스센터</span>
+        <span class="tgai-feed-tag text-sky-600 bg-sky-50">교구·단가표</span>
     </div>
     <!-- 14 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold">자료열람</span>
-            <strong class="text-brand-deep">[황O지]</strong> 방과후 AI·로봇 교구 사양서 및 단가표 열람
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-sky-100 text-sky-800">강사위촉</span>
+            <span class="tgai-feed-desc">스마트팜·AI 센서 기초 지도사 위촉</span>
         </span>
-        <span class="text-[11px] text-sky-600 font-bold bg-sky-50 px-2 py-0.5 rounded">평택 OO에듀센터</span>
+        <span class="tgai-feed-tag text-sky-600 bg-sky-50">농업·AI</span>
     </div>
     <!-- 15 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">강사위촉</span>
-            <strong class="text-brand-deep">[안O현]</strong> 스마트팜·AI 센서 기초 지도사 위촉
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-emerald-100 text-emerald-800">인재모집</span>
+            <span class="tgai-feed-desc">디지털 역량 강화 교육 서포터즈 매칭</span>
         </span>
-        <span class="text-[11px] text-sky-600 font-bold bg-sky-50 px-2 py-0.5 rounded">여주 OO농업교육장</span>
+        <span class="tgai-feed-tag text-slate-600 bg-slate-100">디지털·서포터즈</span>
     </div>
     <!-- 16 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">인재모집</span>
-            <strong class="text-brand-deep">[송O빈]</strong> 디지털 역량 강화 교육 서포터즈 매칭 완료
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-amber-100 text-amber-800">자격제휴</span>
+            <span class="tgai-feed-desc">민간자격(AI융합지도사) 협회 위촉 절차 안내</span>
         </span>
-        <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded">의정부 OO복지관 연계</span>
-    </div>
-    <!-- 17 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">강사위촉</span>
-            <strong class="text-brand-deep">[전O아]</strong> 초등 AI 미술·창작 방과후 강사 위촉
-        </span>
-        <span class="text-[11px] text-sky-600 font-bold bg-sky-50 px-2 py-0.5 rounded">부천 원미 OO초등학교</span>
-    </div>
-    <!-- 18 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">자격제휴</span>
-            <strong class="text-brand-deep">[홍O석]</strong> 민간자격(AI융합지도사) 협회 위촉 절차 진행
-        </span>
-        <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded">대전 서구 OO직업전문학교</span>
-    </div>
-    <!-- 19 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">기관매칭</span>
-            <strong class="text-brand-deep">[유O정]</strong> 지자체 공무원 생성형 AI 실무 워크숍 배정
-        </span>
-        <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded">경기 광주 OO행정연수원</span>
-    </div>
-    <!-- 20 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">강사위촉</span>
-            <strong class="text-brand-deep">[문O혁]</strong> 피지컬 컴퓨팅·AI 로봇 교실 강사 배정
-        </span>
-        <span class="text-[11px] text-sky-600 font-bold bg-sky-50 px-2 py-0.5 rounded">안산 단원 OO청소년수련관</span>
-    </div>
-    <!-- 21 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold">자료열람</span>
-            <strong class="text-brand-deep">[양O서]</strong> 연간 방과후 커리큘럼 제안서 샘플 신청
-        </span>
-        <span class="text-[11px] text-sky-600 font-bold bg-sky-50 px-2 py-0.5 rounded">파주 운정 OO방과후학교</span>
-    </div>
-    <!-- 22 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">강사위촉</span>
-            <strong class="text-brand-deep">[손O은]</strong> 시니어 키오스크·금융 앱 예방 교육 강사 위촉
-        </span>
-        <span class="text-[11px] text-sky-600 font-bold bg-sky-50 px-2 py-0.5 rounded">광명 OO시니어클럽</span>
-    </div>
-    <!-- 23 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">기관매칭</span>
-            <strong class="text-brand-deep">[배O우]</strong> 공간정보(GIS) 입지 리포트 구축 자문 연계
-        </span>
-        <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded">성남 판교 OO테크밸리</span>
-    </div>
-    <!-- 24 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">강사위촉</span>
-            <strong class="text-brand-deep">[조O진]</strong> 초등 AI 데이터 리터러시 지도사 위촉
-        </span>
-        <span class="text-[11px] text-sky-600 font-bold bg-sky-50 px-2 py-0.5 rounded">군포 OO초등학교 연계</span>
-    </div>
-    <!-- 25 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">자격제휴</span>
-            <strong class="text-brand-deep">[백O호]</strong> 사회복지 현장실습 기관 연계 및 상담 완료
-        </span>
-        <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded">오산 OO종합사회복지관</span>
-    </div>
-    <!-- 26 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">강사위촉</span>
-            <strong class="text-brand-deep">[허O주]</strong> AI 문서·프레젠테이션 자동화 특강 강사 배정
-        </span>
-        <span class="text-[11px] text-sky-600 font-bold bg-sky-50 px-2 py-0.5 rounded">서울 송파 OO교육지원센터</span>
-    </div>
-    <!-- 27 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">인재모집</span>
-            <strong class="text-brand-deep">[남O아]</strong> 방과후 코딩 보조강사 및 교구 세팅 인력 매칭
-        </span>
-        <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded">하남 미사 OO방과후교실</span>
-    </div>
-    <!-- 28 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">강사위촉</span>
-            <strong class="text-brand-deep">[심O섭]</strong> 초등 소프트웨어·AI 캠프 강사 위촉
-        </span>
-        <span class="text-[11px] text-sky-600 font-bold bg-sky-50 px-2 py-0.5 rounded">양평 OO초등학교 연계</span>
-    </div>
-    <!-- 29 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold">자료열람</span>
-            <strong class="text-brand-deep">[노O경]</strong> 4차산업 리더십 특강 강의안 샘플 요청
-        </span>
-        <span class="text-[11px] text-sky-600 font-bold bg-sky-50 px-2 py-0.5 rounded">의왕 OO평생학습관</span>
-    </div>
-    <!-- 30 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">기관매칭</span>
-            <strong class="text-brand-deep">[하O율]</strong> AI 기반 업무 프로세스 개선 컨설팅 매칭
-        </span>
-        <span class="text-[11px] text-sky-600 font-bold bg-sky-50 px-2 py-0.5 rounded">용인 수지 OO기업부설연구소</span>
+        <span class="tgai-feed-tag text-slate-600 bg-slate-100">민간자격</span>
     </div>
 
-    <!-- 무한 루프 자연스러운 연결용 선두 항목 복제 -->
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2 pt-1">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">강사위촉</span>
-            <strong class="text-brand-deep">[김O연]</strong> AI·코딩 방과후 지도사 위촉 및 표준 교구 출고
+    <!-- 무한 루프 자연스러운 연결용 선두 16개 항목 복제 -->
+    <!-- 1 -->
+    <div class="tgai-feed-item pt-1">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-sky-100 text-sky-800">강사위촉</span>
+            <span class="tgai-feed-desc">초등 돌봄교실 · AI 창의융합 강사 배정</span>
         </span>
-        <span class="text-[11px] text-sky-600 font-bold bg-sky-50 px-2 py-0.5 rounded">경기 광주 방과후·돌봄 연계</span>
+        <span class="tgai-feed-tag text-sky-600 bg-sky-50">초등·돌봄</span>
     </div>
-    <div class="flex items-center justify-between border-b border-slate-50 pb-2">
-        <span class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">기관매칭</span>
-            <strong class="text-brand-deep">[박O수]</strong> 생성형 AI 실무·공간정보 특강 강사 배정
+    <!-- 2 -->
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-emerald-100 text-emerald-800">기관매칭</span>
+            <span class="tgai-feed-desc">기업·기관 · 생성형 AI 실무 특강 강사 배정</span>
         </span>
-        <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded">성남 판교 기업·기관 특강</span>
+        <span class="tgai-feed-tag text-slate-600 bg-slate-100">기업·기관</span>
+    </div>
+    <!-- 3 -->
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-amber-100 text-amber-800">교재공급</span>
+            <span class="tgai-feed-desc">학교·학원 · 창의융합 코딩 워크북·교구 공급</span>
+        </span>
+        <span class="tgai-feed-tag text-sky-600 bg-sky-50">교재·교구</span>
+    </div>
+    <!-- 4 -->
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-amber-100 text-amber-800">자격제휴</span>
+            <span class="tgai-feed-desc">사회복지사 2급 · 학점은행 플랜 및 실습지 연계</span>
+        </span>
+        <span class="tgai-feed-tag text-slate-600 bg-slate-100">자격·실습</span>
+    </div>
+    <!-- 5 -->
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-sky-100 text-sky-800">강사위촉</span>
+            <span class="tgai-feed-desc">시니어 복지관 · 디지털·스마트폰 활용 강사 배정</span>
+        </span>
+        <span class="tgai-feed-tag text-sky-600 bg-sky-50">시니어·복지</span>
+    </div>
+    <!-- 6 -->
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-emerald-100 text-emerald-800">인재모집</span>
+            <span class="tgai-feed-desc">요양보호사 자격 취득 후 재가센터 취업 연계</span>
+        </span>
+        <span class="tgai-feed-tag text-slate-600 bg-slate-100">취업·연계</span>
+    </div>
+    <!-- 7 -->
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-rose-100 text-rose-800">자료열람</span>
+            <span class="tgai-feed-desc">기관·학원 · 강사 가이드북 및 샘플 열람</span>
+        </span>
+        <span class="tgai-feed-tag text-sky-600 bg-sky-50">자료·열람</span>
+    </div>
+    <!-- 8 -->
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-sky-100 text-sky-800">강사위촉</span>
+            <span class="tgai-feed-desc">초등 방과후 · 늘봄학교 AI 블록코딩 강사 배정</span>
+        </span>
+        <span class="tgai-feed-tag text-sky-600 bg-sky-50">초등·방과후</span>
+    </div>
+    <!-- 9 -->
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-emerald-100 text-emerald-800">기관매칭</span>
+            <span class="tgai-feed-desc">공공기관 · 지능형 공간정보(GIS) 상권·입지 분석 출강</span>
+        </span>
+        <span class="tgai-feed-tag text-slate-600 bg-slate-100">공공·GIS</span>
+    </div>
+    <!-- 10 -->
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-amber-100 text-amber-800">자격제휴</span>
+            <span class="tgai-feed-desc">평생교육원 · 평생교육사·AI 리터러시 과정 원격 연계</span>
+        </span>
+        <span class="tgai-feed-tag text-slate-600 bg-slate-100">자격·원격</span>
+    </div>
+    <!-- 11 -->
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-sky-100 text-sky-800">강사위촉</span>
+            <span class="tgai-feed-desc">중학생 · 프롬프트 엔지니어링 특강 강사 배정</span>
+        </span>
+        <span class="tgai-feed-tag text-sky-600 bg-sky-50">중등·특강</span>
+    </div>
+    <!-- 12 -->
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-emerald-100 text-emerald-800">기관매칭</span>
+            <span class="tgai-feed-desc">기업 · 행정·사무 자동화(AI 업무툴) 출강</span>
+        </span>
+        <span class="tgai-feed-tag text-slate-600 bg-slate-100">기업·AI</span>
+    </div>
+    <!-- 13 -->
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-rose-100 text-rose-800">자료열람</span>
+            <span class="tgai-feed-desc">방과후 AI·로봇 교구 사양서 및 단가표 열람</span>
+        </span>
+        <span class="tgai-feed-tag text-sky-600 bg-sky-50">교구·단가표</span>
+    </div>
+    <!-- 14 -->
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-sky-100 text-sky-800">강사위촉</span>
+            <span class="tgai-feed-desc">스마트팜·AI 센서 기초 지도사 위촉</span>
+        </span>
+        <span class="tgai-feed-tag text-sky-600 bg-sky-50">농업·AI</span>
+    </div>
+    <!-- 15 -->
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-emerald-100 text-emerald-800">인재모집</span>
+            <span class="tgai-feed-desc">디지털 역량 강화 교육 서포터즈 매칭</span>
+        </span>
+        <span class="tgai-feed-tag text-slate-600 bg-slate-100">디지털·서포터즈</span>
+    </div>
+    <!-- 16 -->
+    <div class="tgai-feed-item">
+        <span class="tgai-feed-main">
+            <span class="tgai-feed-badge bg-amber-100 text-amber-800">자격제휴</span>
+            <span class="tgai-feed-desc">민간자격(AI융합지도사) 협회 위촉 절차 안내</span>
+        </span>
+        <span class="tgai-feed-tag text-slate-600 bg-slate-100">민간자격</span>
     </div>
 </div>
                     </div>
@@ -1925,14 +2019,15 @@
 
     <!-- 우측 하단 3단 원형 버튼 (교육원: AI 1순위 에메랄드·민트 강조) -->
     <div class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5">
-        <!-- 1) AI 상담 원형 버튼 (힌트 배지 제거 후 원형 버튼만 유지) -->
+        <!-- 1) AI 상담·음성 원형 버튼 (라인형 마이크 SVG + AI 라벨, 별도 마이크 버튼과 통합) -->
         <button type="button" onclick="toggleEduAgent()"
                 class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-emerald-300 via-teal-400 to-cyan-400 hover:from-emerald-200 hover:to-cyan-300 text-slate-950 border-2 border-white shadow-2xl shadow-emerald-500/35 ring-2 ring-emerald-300/60 flex flex-col items-center justify-center leading-none transition hover:scale-105"
                 aria-label="AI 상담 열기"
-                title="AI 상담">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                <circle cx="12" cy="10" r="1.5" fill="currentColor" stroke="none" />
+                title="AI 상담 · 음성 문의">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="22"/>
             </svg>
             <span class="text-[11px] sm:text-xs font-black mt-0.5 tracking-tight">AI</span>
         </button>
@@ -2641,23 +2736,27 @@
 
         function createRollingFeedItemNode({ badgeText, maskedName, description, rightLabel }) {
             const item = document.createElement('div');
-            item.className = 'flex items-center justify-between border-b border-slate-50 pb-2 pt-1';
+            item.className = 'tgai-feed-item';
 
             const summary = document.createElement('span');
-            summary.className = 'flex items-center gap-2';
+            summary.className = 'tgai-feed-main';
 
             const badge = document.createElement('span');
-            badge.className = 'px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold';
+            badge.className = 'tgai-feed-badge bg-sky-100 text-sky-800';
             badge.textContent = badgeText || '신규등록';
 
+            const desc = document.createElement('span');
+            desc.className = 'tgai-feed-desc';
+
             const maskedNameLabel = document.createElement('strong');
-            maskedNameLabel.className = 'text-brand-deep';
+            maskedNameLabel.className = 'tgai-nowrap';
             maskedNameLabel.textContent = `[${maskedName}]`;
 
-            summary.append(badge, document.createTextNode(' '), maskedNameLabel, document.createTextNode(` ${description}`));
+            desc.append(maskedNameLabel, document.createTextNode(` ${description}`));
+            summary.append(badge, desc);
 
             const entity = document.createElement('span');
-            entity.className = 'text-[11px] text-sky-600 font-bold bg-sky-50 px-2 py-0.5 rounded';
+            entity.className = 'tgai-feed-tag text-sky-600 bg-sky-50';
             entity.textContent = rightLabel;
 
             item.append(summary, entity);
@@ -3152,5 +3251,5 @@
                 }
             }
         </script>
-<script src="tgai-voice-fold.js?v=5" defer></script></body>
+<script src="tgai-voice-fold.js?v=6" defer></script></body>
 </html>
